@@ -1,0 +1,25 @@
+{
+  "name": "apick-vendor-profile-card",
+  "version": "1.0.0",
+  "description": "거래처 프로필 카드 — 사업자번호로 대표자·업태·종목·주소·직원수·설립일을 모아 거래처 등록용 프로필 표를 만듭니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "vendor-profile-card": "bin/vendor-profile-card.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/vendor-profile-card.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "business",
+    "onboarding"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

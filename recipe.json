@@ -1,0 +1,81 @@
+{
+  "id": "apick-vendor-profile-card",
+  "bin": "vendor-profile-card",
+  "title": "거래처 프로필 카드",
+  "description": "사업자번호로 대표자·업태·종목·주소·직원수·설립일을 모아 거래처 등록용 프로필 표를 만듭니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "bizno10"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/biz_detail",
+      "params": {
+        "biz_no": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "상호",
+      "path": [
+        "회사명"
+      ]
+    },
+    {
+      "name": "대표",
+      "path": [
+        "대표명"
+      ]
+    },
+    {
+      "name": "설립일",
+      "path": [
+        "설립일"
+      ],
+      "fmt": "date"
+    },
+    {
+      "name": "업태",
+      "path": [
+        "업태"
+      ]
+    },
+    {
+      "name": "업종",
+      "path": [
+        "업종"
+      ]
+    },
+    {
+      "name": "주소",
+      "path": [
+        "도로명주소"
+      ]
+    },
+    {
+      "name": "전화",
+      "path": [
+        "전화번호"
+      ]
+    },
+    {
+      "name": "직원수",
+      "path": [
+        "직원수"
+      ],
+      "fmt": "num"
+    }
+  ],
+  "summary": [
+    {
+      "type": "sum",
+      "col": "직원수",
+      "title": "직원 합계"
+    }
+  ],
+  "defaultFormat": "html"
+}
